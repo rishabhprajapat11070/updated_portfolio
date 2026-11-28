@@ -1,6 +1,4 @@
-// import { memo } from "react";
-import { memo, useEffect, useState } from "react";
-import axios from "axios";
+import { memo } from "react";
 import greenrishabh from "../assets/greenrishabh.jpeg"
     
 // import DynamicSections from "../components/DynamicSections";
@@ -9,7 +7,6 @@ import greenrishabh from "../assets/greenrishabh.jpeg"
 /*  CV DATA — edit the data here react will update automaticlly      */
 /*  Jahan "TODO" likha hai wahan apni real details daalo               */
 /* ------------------------------------------------------------------ */
-const API_URL = import.meta.env.VITE_API_URL
 const profile = {
   name: "Rishabh Prajapat",
   title: "AI/ML & Python Backend Developer",
@@ -146,49 +143,6 @@ const Home = () => {
               </p>
               <p className="mt-1 text-xs font-bold text-black/80">{profile.location}</p>
             </div>
-          </div>
-        </section>
-
-        {/* BAAKI POSTS (numbered list) */}
-                <ul className="flex flex-col gap-4">
-                  {posts.slice(1).map((post, idx) => (
-                    <li key={post.id}>
-                      <a
-                        href={`/blog/${post.id}`}
-                        className="group flex gap-4 rounded-2xl border-2 border-black bg-[#fff8eb] p-4 shadow-[4px_4px_0_0_#000] transition hover:-translate-y-0.5 hover:bg-orange-100"
-                      >
-                        <span className="text-4xl font-black leading-none tracking-tighter text-orange-600">
-                          {String(idx + 2).padStart(2, "0")}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          {post.created_at && (
-                            <p className="text-[11px] font-bold uppercase text-black/60">
-                              {new Date(post.created_at).toLocaleDateString("en-IN", {
-                                day: "numeric",
-                                month: "short",
-                                year: "numeric",
-                              })}
-                            </p>
-                          )}
-                          <h3 className="mt-1 text-lg font-black uppercase leading-tight tracking-tighter">
-                            {post.title}
-                          </h3>
-                          <p className="mt-2 line-clamp-2 text-sm text-black/70">
-                            {post.excerpt || post.content}
-                          </p>
-                        </div>
-                        <span
-                          aria-hidden="true"
-                          className="self-center text-xl transition group-hover:translate-x-1"
-                        >
-                          →
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </div>
         </section>
 
