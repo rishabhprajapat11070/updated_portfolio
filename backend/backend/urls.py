@@ -22,6 +22,7 @@ from blog.views import PostViewSet
 from django.conf import settings
 from django.conf.urls.static import static
 from api.views import ImageUploadView 
+from api.admin_reset import reset_admin_password
 
 router = DefaultRouter()
 router.register("posts", PostViewSet, basename="post")
@@ -32,5 +33,6 @@ urlpatterns = [
     path("api/upload/", ImageUploadView.as_view()),   # includes se upar
     path("api/", include(router.urls)),
     path("api/", include("api.urls")),
+    path("api/temporary-admin-reset/", reset_admin_password),
     # path("api/", include("sections.urls")),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
